@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess</title>
+</head>
+<body>
+<main class="narrow">
+  <h1>Chess</h1>
+
+  <section class="card">
+    <h2>New game</h2>
+    <label>Variant
+      <select id="variant">
+        <option value="secret-queens" selected>Secret Queens</option>
+        <option value="standard">Standard</option>
+      </select>
+    </label>
+    <label>Time control
+      <select id="tc">
+        <optgroup label="Bullet">
+          <option value="60000,0">1+0</option>
+          <option value="60000,1000">1+1</option>
+          <option value="120000,1000">2+1</option>
+        </optgroup>
+        <optgroup label="Blitz">
+          <option value="180000,0">3+0</option>
+          <option value="180000,2000">3+2</option>
+          <option value="300000,0" selected>5+0</option>
+          <option value="300000,3000">5+3</option>
+        </optgroup>
+        <optgroup label="Rapid">
+          <option value="600000,0">10+0</option>
+          <option value="600000,5000">10+5</option>
+          <option value="900000,10000">15+10</option>
+        </optgroup>
+        <optgroup label="Classical">
+          <option value="1800000,0">30+0</option>
+          <option value="1800000,20000">30+20</option>
+          <option value="3600000,30000">60+30</option>
+        </optgroup>
+      </select>
+    </label>
+    <div class="row">
+      <button id="create-link">Create link game</button>
+      <button id="create-open">Create open game</button>
+    </div>
+    <p class="hint">A link game gives you a URL to send to your opponent. An open game appears in the lobby for anyone to join.</p>
+  </section>
+
+  <section class="card">
+    <h2>Lobby</h2>
+    <ul id="lobby" class="lobby"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Secret Queens — how it works</h2>
+    <ul class="rules">
+      <li>Before the clocks start, each player secretly picks one of their pawns. That piece is <strong>actually a queen</strong>.</li>
+      <li>Your opponent sees it as an ordinary pawn. On your own board it shows as an upside-down pawn.</li>
+      <li>It stays hidden as long as it behaves like a pawn. It is revealed the moment it:
+        <ul>
+          <li>makes a move a pawn couldn't (sideways, backward, more than one step, capturing straight ahead),</li>
+          <li>or its queen powers change what's legal on the board — it gives check, pins a piece, or guards a square your opponent's king wanted,</li>
+          <li>or it reaches the last rank.</li>
+        </ul>
+      </li>
+      <li>Once revealed, it's a visible queen for the rest of the game.</li>
+      <li>If it's captured while hidden, nobody is told — it looks like taking a pawn. Your opponent may spend the whole game fearing a queen that's already dead.</li>
+    </ul>
+  </section>
+
+  <p><a href="/tv.html">Watch TV →</a> · <a href="/games.html">Game recordings →</a></p>
+</main>
+<script type="module" src="/src/lobby.ts"></script>
+</body>
+</html>

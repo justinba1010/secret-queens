@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess — TV</title>
+</head>
+<body>
+<main class="game-layout">
+  <div class="board-col">
+    <div class="bar">
+      <span id="name-top" class="player-name"></span>
+      <div id="clock-top" class="clock">–:––</div>
+    </div>
+    <div id="board" class="board"></div>
+    <div class="bar">
+      <span id="name-bottom" class="player-name"></span>
+      <div id="clock-bottom" class="clock">–:––</div>
+    </div>
+  </div>
+  <aside class="panel">
+    <h1>TV</h1>
+    <div id="status" class="status"></div>
+    <h2>Live now</h2>
+    <ul id="live" class="lobby"></ul>
+    <p class="links"><a href="/">Home</a> · <a href="/games.html">Recordings</a></p>
+  </aside>
+</main>
+<script type="module" src="/src/tv.ts"></script>
+</body>
+</html>

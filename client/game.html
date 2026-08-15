@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess — game</title>
+</head>
+<body>
+<main class="game-layout">
+  <div class="board-col">
+    <div class="bar">
+      <span id="name-top" class="player-name"></span>
+      <div id="clock-top" class="clock">–:––</div>
+    </div>
+    <div id="board" class="board"></div>
+    <div class="bar">
+      <span id="name-bottom" class="player-name"></span>
+      <div id="clock-bottom" class="clock">–:––</div>
+    </div>
+  </div>
+  <aside class="panel">
+    <div id="status" class="status"></div>
+    <div id="waiting" hidden>
+      <p>Waiting for an opponent…</p>
+      <button id="copy-link">Copy invite link</button>
+    </div>
+    <ol id="moves" class="moves"></ol>
+    <div id="actions" class="row" hidden>
+      <button id="draw">Offer draw</button>
+      <button id="resign" class="danger">Resign</button>
+    </div>
+    <div id="draw-offer" class="card" hidden>
+      <p>Your opponent offers a draw.</p>
+      <div class="row">
+        <button id="draw-accept">Accept</button>
+        <button id="draw-decline">Decline</button>
+      </div>
+    </div>
+    <p class="links"><a href="/">Home</a> · <a href="/tv.html">TV</a> · <a href="/games.html">Recordings</a></p>
+  </aside>
+</main>
+<script type="module" src="/src/game.ts"></script>
+</body>
+</html>

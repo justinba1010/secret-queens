@@ -1,0 +1,24 @@
+{
+  "name": "chess",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n server,client \"node --watch server/index.ts\" \"vite\"",
+    "build": "vite build",
+    "start": "npm run build && node server/index.ts",
+    "check": "tsc -p tsconfig.server.json && tsc -p tsconfig.client.json",
+    "smoke": "node test/smoke.ts"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.5.0",
+    "chessground": "^9.2.1",
+    "concurrently": "^9.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

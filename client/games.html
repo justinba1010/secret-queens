@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess — recordings</title>
+</head>
+<body>
+<main class="game-layout">
+  <div class="board-col">
+    <div class="bar">
+      <span id="name-top" class="player-name"></span>
+      <div id="clock-top" class="clock" hidden>–:––</div>
+    </div>
+    <div id="board" class="board"></div>
+    <div class="bar">
+      <span id="name-bottom" class="player-name"></span>
+      <div id="clock-bottom" class="clock" hidden>–:––</div>
+    </div>
+    <div class="row replay-controls">
+      <button id="first" title="Start">⏮</button>
+      <button id="prev" title="Back">◀</button>
+      <button id="next" title="Forward">▶</button>
+      <button id="last" title="End">⏭</button>
+      <a id="pgn" class="button" hidden download>PGN</a>
+    </div>
+  </div>
+  <aside class="panel">
+    <h1>Recordings</h1>
+    <div id="detail" hidden>
+      <div id="status" class="status"></div>
+      <ol id="moves" class="moves"></ol>
+    </div>
+    <ul id="list" class="lobby"></ul>
+    <p class="links"><a href="/">Home</a> · <a href="/tv.html">TV</a></p>
+  </aside>
+</main>
+<script type="module" src="/src/replay.ts"></script>
+</body>
+</html>
